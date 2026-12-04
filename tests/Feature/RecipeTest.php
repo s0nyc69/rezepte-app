@@ -2,6 +2,7 @@
 
 use App\Models\Ingredient;
 use App\Models\Recipe;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -10,6 +11,8 @@ use Livewire\Livewire;
 pest()->use(RefreshDatabase::class);
 
 test('a recipe can be created with ingredients', function () {
+    $this->actingAs(User::factory()->create());
+
     Livewire::test('pages::recipes.form')
         ->set('title', 'Testpasta')
         ->set('description', 'Eine schnelle Pasta.')
@@ -32,6 +35,8 @@ test('a recipe can be created with ingredients', function () {
 });
 
 test('a recipe requires a title and valid ingredients', function () {
+    $this->actingAs(User::factory()->create());
+
     Livewire::test('pages::recipes.form')
         ->set('title', '')
         ->set('ingredients', [
@@ -46,6 +51,8 @@ test('a recipe requires a title and valid ingredients', function () {
 });
 
 test('a recipe image is stored on the public disk', function () {
+    $this->actingAs(User::factory()->create());
+
     Storage::fake('public');
 
     Livewire::test('pages::recipes.form')
@@ -64,6 +71,8 @@ test('a recipe image is stored on the public disk', function () {
 });
 
 test('a recipe can be updated and its ingredients are synced', function () {
+    $this->actingAs(User::factory()->create());
+
     $recipe = Recipe::create([
         'title' => 'Altes Rezept',
         'description' => 'Alt.',
@@ -91,6 +100,8 @@ test('a recipe can be updated and its ingredients are synced', function () {
 });
 
 test('deleting a recipe removes it and its stored image', function () {
+    $this->actingAs(User::factory()->create());
+
     Storage::fake('public');
 
     $imagePath = UploadedFile::fake()->image('alt.jpg')->store('recipes', 'public');

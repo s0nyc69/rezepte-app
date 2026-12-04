@@ -37,6 +37,16 @@ class Recipe extends Model
     }
 
     /**
+     * Get the users who have favorited this recipe.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function favoritedByUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)->withTimestamps();
+    }
+
+    /**
      * Get the public URL of the recipe image.
      */
     protected function imageUrl(): Attribute
