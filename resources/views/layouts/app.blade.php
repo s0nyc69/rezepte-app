@@ -31,13 +31,23 @@
 
                     <nav class="hidden items-center gap-1 md:flex">
                         <a href="{{ route('recipes.index') }}" class="nav-link {{ request()->routeIs('recipes.*') ? 'nav-link-active' : '' }}">Rezepte</a>
-                        <a href="{{ route('ingredients.index') }}" class="nav-link {{ request()->routeIs('ingredients.*') ? 'nav-link-active' : '' }}">Zutaten</a>
-                        <a href="{{ route('recipes.create') }}" class="btn-primary ml-3">
-                            <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        @auth
+                            <a href="{{ route('ingredients.index') }}" class="nav-link {{ request()->routeIs('ingredients.*') ? 'nav-link-active' : '' }}">Zutaten</a>
+                            <a href="{{ route('favorites.index') }}" class="nav-link {{ request()->routeIs('favorites.*') ? 'nav-link-active' : '' }}">Favoriten</a>
+                            <a href="{{ route('recipes.create') }}" class="btn-primary ml-3">
+                                <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                 <path d="M10 3a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2h-5v5a1 1 0 1 1-2 0v-5H4a1 1 0 1 1 0-2h5V4a1 1 0 0 1 1-1Z" />
                             </svg>
                             Neues Rezept
                         </a>
+                            <form method="POST" action="{{ route('logout') }}" class="ml-2">
+                                @csrf
+                                <button type="submit" class="nav-link">{{ auth()->user()->name }} · Abmelden</button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}" wire:navigate class="nav-link">Anmelden</a>
+                            <a href="{{ route('register') }}" wire:navigate class="btn-primary ml-2">Registrieren</a>
+                        @endauth
                     </nav>
 
                     <button type="button" class="btn-ghost md:hidden" @click="open = !open" :aria-expanded="open.toString()" aria-label="Menü öffnen">
@@ -51,8 +61,18 @@
 
                     <div x-show="open" x-cloak x-transition.opacity class="absolute inset-x-4 top-full mt-2 rounded-2xl border border-stone-200 bg-white p-3 shadow-lg md:hidden">
                         <a href="{{ route('recipes.index') }}" class="block rounded-xl px-4 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100">Rezepte</a>
-                        <a href="{{ route('ingredients.index') }}" class="block rounded-xl px-4 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100">Zutaten</a>
-                        <a href="{{ route('recipes.create') }}" class="btn-primary mt-2 w-full">Neues Rezept</a>
+                        @auth
+                            <a href="{{ route('ingredients.index') }}" class="block rounded-xl px-4 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100">Zutaten</a>
+                            <a href="{{ route('favorites.index') }}" class="block rounded-xl px-4 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100">Favoriten</a>
+                            <a href="{{ route('recipes.create') }}" class="btn-primary mt-2 w-full">Neues Rezept</a>
+                            <form method="POST" action="{{ route('logout') }}" class="mt-2">
+                                @csrf
+                                <button type="submit" class="btn-secondary w-full">Abmelden</button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}" wire:navigate class="block rounded-xl px-4 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100">Anmelden</a>
+                            <a href="{{ route('register') }}" wire:navigate class="btn-primary mt-2 w-full">Registrieren</a>
+                        @endauth
                     </div>
                 </div>
             </header>

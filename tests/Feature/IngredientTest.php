@@ -2,12 +2,15 @@
 
 use App\Models\Ingredient;
 use App\Models\Recipe;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 
 pest()->use(RefreshDatabase::class);
 
 test('an ingredient can be added from the ingredient library', function () {
+    $this->actingAs(User::factory()->create());
+
     Livewire::test('pages::ingredients.index')
         ->set('newName', 'Kürbiskerne')
         ->call('addIngredient')
@@ -17,6 +20,8 @@ test('an ingredient can be added from the ingredient library', function () {
 });
 
 test('an ingredient name must be unique', function () {
+    $this->actingAs(User::factory()->create());
+
     Ingredient::create(['name' => 'Mehl']);
 
     Livewire::test('pages::ingredients.index')
@@ -26,6 +31,8 @@ test('an ingredient name must be unique', function () {
 });
 
 test('an ingredient can be renamed', function () {
+    $this->actingAs(User::factory()->create());
+
     $ingredient = Ingredient::create(['name' => 'Möhre']);
 
     Livewire::test('pages::ingredients.index')
@@ -38,6 +45,8 @@ test('an ingredient can be renamed', function () {
 });
 
 test('deleting an ingredient detaches it from recipes', function () {
+    $this->actingAs(User::factory()->create());
+
     $recipe = Recipe::create(['title' => 'Karottensuppe']);
     $ingredient = Ingredient::create(['name' => 'Karotte']);
 
